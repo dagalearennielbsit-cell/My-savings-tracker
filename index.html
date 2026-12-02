@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d12"><meta name="description" content="A personal savings tracker with goals, deposits, withdrawals and history."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><title>My Savings</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-icon">₱</div><div><div class="brand-name">my<span>savings</span></div><div class="brand-sub">YOUR PERSONAL MONEY GOALS</div></div></div><button id="installBtn" class="icon-btn" hidden aria-label="Install app">⇩</button></header>
+<main>
+<section class="hero"><div class="eyebrow">TOTAL SAVINGS</div><div class="total" id="totalSaved">₱0.00</div><div class="hero-bottom"><span id="goalCount">0 active goals</span><span class="hero-dot">●</span><span id="overallProgress">0% of target</span></div><div class="hero-track"><div id="overallBar"></div></div></section>
+<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="goals">My goals</button><button class="tab" data-tab="history">History</button></nav>
+<section id="overviewPage" class="page active">
+<div class="section-heading"><div><div class="eyebrow">YOUR PLAN</div><h2>Saving goals</h2></div><button class="primary small" id="newGoalTop">＋ New goal</button></div>
+<div id="overviewGoals" class="goal-list"></div>
+<div class="quick-stats"><div class="stat-card"><span class="stat-label">Deposited</span><strong id="totalDeposits">₱0</strong></div><div class="stat-card"><span class="stat-label">Withdrawn</span><strong id="totalWithdrawals">₱0</strong></div></div>
+<div class="tip-card"><div class="tip-icon">✦</div><div><strong>Small steps add up.</strong><p>Set a goal, save what you can, and keep your progress moving.</p></div></div>
+</section>
+<section id="goalsPage" class="page"><div class="section-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2>My goals</h2></div><button class="primary small" id="newGoal">＋ New goal</button></div><div id="allGoals" class="goal-list"></div></section>
+<section id="historyPage" class="page"><div class="section-heading"><div><div class="eyebrow">EVERY PESO COUNTS</div><h2>Transaction history</h2></div></div><div class="filter-row"><select id="historyFilter"><option value="all">All transactions</option><option value="deposit">Deposits</option><option value="withdrawal">Withdrawals</option></select></div><div id="historyList" class="history-list"></div></section>
+</main>
+<footer><span>MY SAVINGS</span><span>PRIVATE ON THIS DEVICE</span></footer>
+</div>
+<div class="modal-backdrop" id="goalModal" hidden><form class="modal" id="goalForm"><div class="modal-head"><div><div class="eyebrow">NEW SAVINGS GOAL</div><h2 id="goalModalTitle">What are you saving for?</h2></div><button type="button" class="close-btn" data-close="goalModal">×</button></div><label>Goal name<input id="goalName" maxlength="50" placeholder="e.g. New phone" required></label><label>Target amount (₱)<input id="goalAmount" type="number" min="1" step="0.01" placeholder="25000" required></label><label>Target date<input id="goalDate" type="date" required></label><label>Starting amount (optional)<input id="goalStart" type="number" min="0" step="0.01" placeholder="0"></label><div class="form-actions"><button type="button" class="secondary" data-close="goalModal">Cancel</button><button class="primary" type="submit">Save goal</button></div></form></div>
+<div class="modal-backdrop" id="moneyModal" hidden><form class="modal" id="moneyForm"><div class="modal-head"><div><div class="eyebrow" id="moneyEyebrow">ADD TO YOUR GOAL</div><h2 id="moneyTitle">Add savings</h2></div><button type="button" class="close-btn" data-close="moneyModal">×</button></div><div class="selected-goal" id="moneyGoalName"></div><label>Amount (₱)<input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="500" required></label><label>Note (optional)<input id="moneyNote" maxlength="80" placeholder="e.g. Foodpanda earnings"></label><div class="form-actions"><button type="button" class="secondary" data-close="moneyModal">Cancel</button><button class="primary" id="moneySubmit" type="submit">Confirm deposit</button></div></form></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
